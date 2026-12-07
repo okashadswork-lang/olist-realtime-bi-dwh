@@ -1,0 +1,8 @@
+# Raw Kaggle dataset (127 MB) & submission zip
+archive/
+*.zip
+
+# Python & Jupyter artifacts
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

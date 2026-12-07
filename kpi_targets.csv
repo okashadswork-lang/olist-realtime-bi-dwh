@@ -1,0 +1,6 @@
+kpi_name,perspective,target_value,unit,direction
+Daily gross merchandise value,Financial,60000,BRL,higher_is_better
+Average order value,Financial,150,BRL,higher_is_better
+Share of deliveries arriving after the estimated date,Customer,5,percent,lower_is_better
+Median time from purchase to approval,Internal process,0.3,hours,lower_is_better
+Share of orders from returning customers,Learning and growth,5,percent,higher_is_better
