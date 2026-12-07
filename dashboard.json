@@ -1,0 +1,701 @@
+{
+  "dashboard_metadata": {
+    "company": "Olist Brazilian E-Commerce Marketplace",
+    "simulated_business_date": "2018-08-07",
+    "simulated_day_of_week": "Tuesday",
+    "comparison_baseline": [
+      "2018-07-17",
+      "2018-07-24",
+      "2018-07-31"
+    ],
+    "architecture": "ERDC (External Real-Time Data Cache) + Star Schema + 1-Min Microbatch + LRU-100 CACHEJOIN",
+    "generated_at_utc": "2026-12-04T23:04:14.003563Z"
+  },
+  "constraints_verification": {
+    "C1_freshness_le_5min": {
+      "satisfied": true,
+      "avg_simulated_lag_sec": 23.9,
+      "max_simulated_lag_sec": 61.0,
+      "sla_limit_sec": 300.0
+    },
+    "C2_analyst_protection_08_to_22": {
+      "satisfied": true,
+      "writes_to_fact_orders_historical_during_08_22": 0,
+      "historical_orders_updated_via_rt_delta": 842
+    },
+    "C3_memory_budget_le_100_sellers": {
+      "satisfied": true,
+      "max_sellers_cached": 100,
+      "total_sellers_in_master": 3095
+    },
+    "C4_completeness_zero_unexplained": {
+      "satisfied": true,
+      "total_stream_events": 1573,
+      "loaded_events": 1565,
+      "rejected_events": 4,
+      "quarantined_events": 4,
+      "unexplained_difference": 0
+    },
+    "C5_alert_budget_le_5pct": {
+      "satisfied": true,
+      "distinct_orders_alerted": 17,
+      "total_today_orders": 370,
+      "alert_budget_used_pct": 4.59,
+      "budget_limit_pct": 5.0
+    },
+    "C6_tools_mysql_and_python_only": {
+      "satisfied": true,
+      "stack": [
+        "MySQL 8.0",
+        "Python 3.11",
+        "pandas",
+        "mysql-connector-python"
+      ]
+    }
+  },
+  "balanced_scorecard": {
+    "threshold_policy": {
+      "higher_is_better": "GREEN >= 100% target | AMBER >= 90% target | RED < 90% target",
+      "lower_is_better": "GREEN <= 100% target | AMBER <= 125% target | RED > 125% target"
+    },
+    "kpis": [
+      {
+        "kpi_name": "Daily gross merchandise value",
+        "perspective": "Financial",
+        "actual_value": 58236.05,
+        "target_value": 60000.0,
+        "unit": "BRL",
+        "direction": "higher_is_better",
+        "variance_from_target": -1763.95,
+        "status": "AMBER"
+      },
+      {
+        "kpi_name": "Average order value",
+        "perspective": "Financial",
+        "actual_value": 159.55,
+        "target_value": 150.0,
+        "unit": "BRL",
+        "direction": "higher_is_better",
+        "variance_from_target": 9.55,
+        "status": "GREEN"
+      },
+      {
+        "kpi_name": "Share of deliveries arriving after the estimated date",
+        "perspective": "Customer",
+        "actual_value": 6.23,
+        "target_value": 5.0,
+        "unit": "percent",
+        "direction": "lower_is_better",
+        "variance_from_target": 1.23,
+        "status": "AMBER"
+      },
+      {
+        "kpi_name": "Median time from purchase to approval",
+        "perspective": "Internal process",
+        "actual_value": 0.2825,
+        "target_value": 0.3,
+        "unit": "hours",
+        "direction": "lower_is_better",
+        "variance_from_target": -0.0175,
+        "status": "GREEN"
+      },
+      {
+        "kpi_name": "Share of orders from returning customers",
+        "perspective": "Learning and growth",
+        "actual_value": 2.19,
+        "target_value": 5.0,
+        "unit": "percent",
+        "direction": "higher_is_better",
+        "variance_from_target": -2.81,
+        "status": "RED"
+      }
+    ]
+  },
+  "hourly_trend_vs_prev_3_tuesdays": [
+    {
+      "hour_of_day": 0,
+      "today_orders": 7,
+      "avg_prev3_tuesdays_orders": 3.67,
+      "orders_delta": 3.33,
+      "today_gmv_brl": 2533.7,
+      "avg_prev3_tuesdays_gmv_brl": 531.03,
+      "gmv_delta_brl": 2002.67
+    },
+    {
+      "hour_of_day": 1,
+      "today_orders": 6,
+      "avg_prev3_tuesdays_orders": 4.0,
+      "orders_delta": 2.0,
+      "today_gmv_brl": 1063.42,
+      "avg_prev3_tuesdays_gmv_brl": 396.55,
+      "gmv_delta_brl": 666.87
+    },
+    {
+      "hour_of_day": 2,
+      "today_orders": 2,
+      "avg_prev3_tuesdays_orders": 0.67,
+      "orders_delta": 1.33,
+      "today_gmv_brl": 152.87,
+      "avg_prev3_tuesdays_gmv_brl": 106.25,
+      "gmv_delta_brl": 46.62
+    },
+    {
+      "hour_of_day": 3,
+      "today_orders": 0,
+      "avg_prev3_tuesdays_orders": 0.33,
+      "orders_delta": -0.33,
+      "today_gmv_brl": 0.0,
+      "avg_prev3_tuesdays_gmv_brl": 24.06,
+      "gmv_delta_brl": -24.06
+    },
+    {
+      "hour_of_day": 4,
+      "today_orders": 0,
+      "avg_prev3_tuesdays_orders": 0.33,
+      "orders_delta": -0.33,
+      "today_gmv_brl": 0.0,
+      "avg_prev3_tuesdays_gmv_brl": 12.79,
+      "gmv_delta_brl": -12.79
+    },
+    {
+      "hour_of_day": 5,
+      "today_orders": 1,
+      "avg_prev3_tuesdays_orders": 0.33,
+      "orders_delta": 0.67,
+      "today_gmv_brl": 36.32,
+      "avg_prev3_tuesdays_gmv_brl": 78.17,
+      "gmv_delta_brl": -41.85
+    },
+    {
+      "hour_of_day": 6,
+      "today_orders": 0,
+      "avg_prev3_tuesdays_orders": 1.33,
+      "orders_delta": -1.33,
+      "today_gmv_brl": 0.0,
+      "avg_prev3_tuesdays_gmv_brl": 124.39,
+      "gmv_delta_brl": -124.39
+    },
+    {
+      "hour_of_day": 7,
+      "today_orders": 4,
+      "avg_prev3_tuesdays_orders": 3.33,
+      "orders_delta": 0.67,
+      "today_gmv_brl": 545.68,
+      "avg_prev3_tuesdays_gmv_brl": 465.9,
+      "gmv_delta_brl": 79.78
+    },
+    {
+      "hour_of_day": 8,
+      "today_orders": 15,
+      "avg_prev3_tuesdays_orders": 10.0,
+      "orders_delta": 5.0,
+      "today_gmv_brl": 1928.61,
+      "avg_prev3_tuesdays_gmv_brl": 1463.75,
+      "gmv_delta_brl": 464.86
+    },
+    {
+      "hour_of_day": 9,
+      "today_orders": 22,
+      "avg_prev3_tuesdays_orders": 13.67,
+      "orders_delta": 8.33,
+      "today_gmv_brl": 4272.57,
+      "avg_prev3_tuesdays_gmv_brl": 1854.43,
+      "gmv_delta_brl": 2418.14
+    },
+    {
+      "hour_of_day": 10,
+      "today_orders": 21,
+      "avg_prev3_tuesdays_orders": 15.67,
+      "orders_delta": 5.33,
+      "today_gmv_brl": 4173.91,
+      "avg_prev3_tuesdays_gmv_brl": 2442.55,
+      "gmv_delta_brl": 1731.36
+    },
+    {
+      "hour_of_day": 11,
+      "today_orders": 19,
+      "avg_prev3_tuesdays_orders": 18.0,
+      "orders_delta": 1.0,
+      "today_gmv_brl": 2554.25,
+      "avg_prev3_tuesdays_gmv_brl": 2580.93,
+      "gmv_delta_brl": -26.68
+    },
+    {
+      "hour_of_day": 12,
+      "today_orders": 15,
+      "avg_prev3_tuesdays_orders": 14.67,
+      "orders_delta": 0.33,
+      "today_gmv_brl": 1418.24,
+      "avg_prev3_tuesdays_gmv_brl": 1939.73,
+      "gmv_delta_brl": -521.49
+    },
+    {
+      "hour_of_day": 13,
+      "today_orders": 19,
+      "avg_prev3_tuesdays_orders": 17.33,
+      "orders_delta": 1.67,
+      "today_gmv_brl": 2467.45,
+      "avg_prev3_tuesdays_gmv_brl": 3401.17,
+      "gmv_delta_brl": -933.72
+    },
+    {
+      "hour_of_day": 14,
+      "today_orders": 32,
+      "avg_prev3_tuesdays_orders": 19.67,
+      "orders_delta": 12.33,
+      "today_gmv_brl": 4422.08,
+      "avg_prev3_tuesdays_gmv_brl": 4172.28,
+      "gmv_delta_brl": 249.8
+    },
+    {
+      "hour_of_day": 15,
+      "today_orders": 17,
+      "avg_prev3_tuesdays_orders": 17.0,
+      "orders_delta": 0.0,
+      "today_gmv_brl": 2366.48,
+      "avg_prev3_tuesdays_gmv_brl": 2687.86,
+      "gmv_delta_brl": -321.38
+    },
+    {
+      "hour_of_day": 16,
+      "today_orders": 30,
+      "avg_prev3_tuesdays_orders": 19.33,
+      "orders_delta": 10.67,
+      "today_gmv_brl": 5229.03,
+      "avg_prev3_tuesdays_gmv_brl": 2990.05,
+      "gmv_delta_brl": 2238.98
+    },
+    {
+      "hour_of_day": 17,
+      "today_orders": 25,
+      "avg_prev3_tuesdays_orders": 16.0,
+      "orders_delta": 9.0,
+      "today_gmv_brl": 4121.14,
+      "avg_prev3_tuesdays_gmv_brl": 2698.83,
+      "gmv_delta_brl": 1422.31
+    },
+    {
+      "hour_of_day": 18,
+      "today_orders": 15,
+      "avg_prev3_tuesdays_orders": 17.0,
+      "orders_delta": -2.0,
+      "today_gmv_brl": 1740.41,
+      "avg_prev3_tuesdays_gmv_brl": 2274.89,
+      "gmv_delta_brl": -534.48
+    },
+    {
+      "hour_of_day": 19,
+      "today_orders": 20,
+      "avg_prev3_tuesdays_orders": 15.33,
+      "orders_delta": 4.67,
+      "today_gmv_brl": 2767.23,
+      "avg_prev3_tuesdays_gmv_brl": 3117.98,
+      "gmv_delta_brl": -350.75
+    },
+    {
+      "hour_of_day": 20,
+      "today_orders": 30,
+      "avg_prev3_tuesdays_orders": 19.0,
+      "orders_delta": 11.0,
+      "today_gmv_brl": 4228.49,
+      "avg_prev3_tuesdays_gmv_brl": 4564.66,
+      "gmv_delta_brl": -336.17
+    },
+    {
+      "hour_of_day": 21,
+      "today_orders": 22,
+      "avg_prev3_tuesdays_orders": 15.67,
+      "orders_delta": 6.33,
+      "today_gmv_brl": 4616.45,
+      "avg_prev3_tuesdays_gmv_brl": 2478.72,
+      "gmv_delta_brl": 2137.73
+    },
+    {
+      "hour_of_day": 22,
+      "today_orders": 25,
+      "avg_prev3_tuesdays_orders": 14.0,
+      "orders_delta": 11.0,
+      "today_gmv_brl": 4145.18,
+      "avg_prev3_tuesdays_gmv_brl": 2038.49,
+      "gmv_delta_brl": 2106.69
+    },
+    {
+      "hour_of_day": 23,
+      "today_orders": 18,
+      "avg_prev3_tuesdays_orders": 15.0,
+      "orders_delta": 3.0,
+      "today_gmv_brl": 3452.54,
+      "avg_prev3_tuesdays_gmv_brl": 3302.55,
+      "gmv_delta_brl": 149.99
+    }
+  ],
+  "operations_summary": {
+    "loaded_orders_today": 365,
+    "total_purchase_events_today": 370,
+    "historical_orders_updated_today": 842,
+    "top_10_categories_today": [
+      {
+        "category_en": "health_beauty",
+        "orders_count": 45,
+        "items_sold": 54,
+        "gmv_brl": 9295.1
+      },
+      {
+        "category_en": "housewares",
+        "orders_count": 39,
+        "items_sold": 42,
+        "gmv_brl": 5412.67
+      },
+      {
+        "category_en": "bed_bath_table",
+        "orders_count": 27,
+        "items_sold": 34,
+        "gmv_brl": 4011.56
+      },
+      {
+        "category_en": "telephony",
+        "orders_count": 12,
+        "items_sold": 22,
+        "gmv_brl": 3973.26
+      },
+      {
+        "category_en": "watches_gifts",
+        "orders_count": 19,
+        "items_sold": 20,
+        "gmv_brl": 3724.6
+      },
+      {
+        "category_en": "auto",
+        "orders_count": 27,
+        "items_sold": 27,
+        "gmv_brl": 3645.49
+      },
+      {
+        "category_en": "computers_accessories",
+        "orders_count": 23,
+        "items_sold": 28,
+        "gmv_brl": 3207.07
+      },
+      {
+        "category_en": "sports_leisure",
+        "orders_count": 17,
+        "items_sold": 18,
+        "gmv_brl": 2671.86
+      },
+      {
+        "category_en": "stationery",
+        "orders_count": 19,
+        "items_sold": 20,
+        "gmv_brl": 2341.23
+      },
+      {
+        "category_en": "cool_stuff",
+        "orders_count": 7,
+        "items_sold": 7,
+        "gmv_brl": 2151.7
+      }
+    ]
+  },
+  "data_quality_reconciliation": {
+    "summary": {
+      "total_stream_events": 1573,
+      "loaded_events": 1565,
+      "rejected_events": 4,
+      "quarantined_events": 4,
+      "unexplained_difference": 0
+    },
+    "breakdown_by_reason": [
+      {
+        "disposition": "LOADED",
+        "reason_code": "VALID",
+        "event_count": 1563
+      },
+      {
+        "disposition": "LOADED",
+        "reason_code": "LOADED_WITH_CATEGORY_IMPUTATION",
+        "event_count": 2
+      },
+      {
+        "disposition": "REJECTED",
+        "reason_code": "REJECTED_NO_ITEMS",
+        "event_count": 4
+      },
+      {
+        "disposition": "QUARANTINED",
+        "reason_code": "QUARANTINED_TIMESTAMP_INVERSION",
+        "event_count": 2
+      },
+      {
+        "disposition": "QUARANTINED",
+        "reason_code": "QUARANTINED_PAYMENT_MISMATCH",
+        "event_count": 1
+      },
+      {
+        "disposition": "QUARANTINED",
+        "reason_code": "QUARANTINED_PARENT_ORDER",
+        "event_count": 1
+      }
+    ]
+  },
+  "realtime_etl_and_join_telemetry": {
+    "etl_approach": "ERDC (External Real-Time Data Cache) + 1-Minute Simulated Microbatch",
+    "microbatch_window_minutes": 1,
+    "microbatches_executed": 708,
+    "real_replay_elapsed_sec": 9.35,
+    "simulated_lag_seconds": {
+      "min": 2.0,
+      "mean": 23.9,
+      "median": 22.0,
+      "p95": 55.0,
+      "max": 61.0,
+      "sla_limit_sec": 300.0,
+      "c1_satisfied": true
+    },
+    "stream_join": {
+      "production_warm_lru100": {
+        "seller_cache_capacity": 100,
+        "seller_cache_final_size": 100,
+        "seller_total_requests": 430,
+        "seller_cache_hits": 164,
+        "seller_cache_misses": 266,
+        "seller_db_lookups": 266,
+        "seller_hit_ratio_pct": 38.14,
+        "product_cache_capacity": 100,
+        "product_total_requests": 430,
+        "product_cache_hits": 69,
+        "product_cache_misses": 361,
+        "product_db_lookups": 361,
+        "product_hit_ratio_pct": 16.05,
+        "total_master_db_lookups": 627
+      },
+      "benchmark_cold_lru100": {
+        "seller_cache_capacity": 100,
+        "seller_cache_final_size": 100,
+        "seller_total_requests": 430,
+        "seller_cache_hits": 139,
+        "seller_cache_misses": 291,
+        "seller_db_lookups": 291,
+        "seller_hit_ratio_pct": 32.33,
+        "product_cache_capacity": 100,
+        "product_total_requests": 430,
+        "product_cache_hits": 69,
+        "product_cache_misses": 361,
+        "product_db_lookups": 361,
+        "product_hit_ratio_pct": 16.05,
+        "total_master_db_lookups": 652
+      },
+      "benchmark_pure_inlj": {
+        "seller_cache_capacity": 0,
+        "seller_cache_final_size": 0,
+        "seller_total_requests": 430,
+        "seller_cache_hits": 0,
+        "seller_cache_misses": 430,
+        "seller_db_lookups": 430,
+        "seller_hit_ratio_pct": 0.0,
+        "product_cache_capacity": 0,
+        "product_total_requests": 430,
+        "product_cache_hits": 0,
+        "product_cache_misses": 430,
+        "product_db_lookups": 430,
+        "product_hit_ratio_pct": 0.0,
+        "total_master_db_lookups": 860
+      }
+    }
+  },
+  "automated_risk_alerts": {
+    "false_positive_analysis": {
+      "total_alerts": 17,
+      "distinct_orders_alerted": 17,
+      "suspicious_payment": {
+        "alerts_triggered": 6,
+        "estimated_true_positives": 2,
+        "estimated_false_positives": 4,
+        "estimated_false_positive_rate_pct": 66.67,
+        "estimation_method": "Proxy ground truth: payment-order mismatches and canceled orders treated as true risk; legitimately delivered high-value/split orders treated as likely false positives."
+      },
+      "late_delivery_risk": {
+        "alerts_triggered": 11,
+        "actual_true_positives_today": 11,
+        "actual_false_positives_today": 0,
+        "actual_false_positive_rate_today_pct": 0.0,
+        "prev3_tuesdays_backtest_flagged": 11,
+        "prev3_tuesdays_backtest_fp": 1,
+        "prev3_tuesdays_backtest_fpr_pct": 9.09
+      },
+      "combined_estimated_false_positives": 4,
+      "combined_estimated_fpr_pct": 23.53
+    },
+    "alerts": [
+      {
+        "alert_id": 1,
+        "order_id": "309f6784abccce4e6e99672dca8ff4cd",
+        "alert_type": "SUSPICIOUS_PAYMENT",
+        "severity": "HIGH",
+        "alert_ts": "2018-08-07T00:47:40",
+        "rule_triggered": "HIGH_VALUE_PAYMENT",
+        "reason_detail": "High-value payment of 1702.35 BRL (> 6.5x AOV target of 150 BRL)",
+        "metric_value": 1702.35
+      },
+      {
+        "alert_id": 2,
+        "order_id": "d76ae02361b19ee1c7a277bf4740a64f",
+        "alert_type": "LATE_DELIVERY_RISK",
+        "severity": "HIGH",
+        "alert_ts": "2018-08-07T07:55:00",
+        "rule_triggered": "IMMINENT_SLA_BREACH",
+        "reason_detail": "Handed to carrier with only 0.67 days remaining before estimated delivery (2018-08-08)",
+        "metric_value": 0.6701
+      },
+      {
+        "alert_id": 3,
+        "order_id": "32f0e397d36f01e44c8c257ceaecf508",
+        "alert_type": "LATE_DELIVERY_RISK",
+        "severity": "HIGH",
+        "alert_ts": "2018-08-07T08:09:00",
+        "rule_triggered": "IMMINENT_SLA_BREACH",
+        "reason_detail": "Handed to carrier with only 0.66 days remaining before estimated delivery (2018-08-08)",
+        "metric_value": 0.6604
+      },
+      {
+        "alert_id": 4,
+        "order_id": "48f5a8fa0f281cf8ab2f7905a11c3c29",
+        "alert_type": "LATE_DELIVERY_RISK",
+        "severity": "HIGH",
+        "alert_ts": "2018-08-07T08:43:00",
+        "rule_triggered": "IMMINENT_SLA_BREACH",
+        "reason_detail": "Handed to carrier with only -6.36 days remaining before estimated delivery (2018-08-01)",
+        "metric_value": -6.3632
+      },
+      {
+        "alert_id": 5,
+        "order_id": "be5b278e38c06fb98c18c6ed0554b754",
+        "alert_type": "LATE_DELIVERY_RISK",
+        "severity": "HIGH",
+        "alert_ts": "2018-08-07T09:01:00",
+        "rule_triggered": "IMMINENT_SLA_BREACH",
+        "reason_detail": "Handed to carrier with only 0.62 days remaining before estimated delivery (2018-08-08)",
+        "metric_value": 0.6243
+      },
+      {
+        "alert_id": 6,
+        "order_id": "cb1f3a44e8b8527e16913306a4d3de2f",
+        "alert_type": "SUSPICIOUS_PAYMENT",
+        "severity": "MEDIUM",
+        "alert_ts": "2018-08-07T09:03:02",
+        "rule_triggered": "HIGH_VALUE_PAYMENT",
+        "reason_detail": "High-value payment of 1202.64 BRL (> 6.5x AOV target of 150 BRL)",
+        "metric_value": 1202.64
+      },
+      {
+        "alert_id": 7,
+        "order_id": "0b47f5e9432bd433f8c5cf64e60e6e5f",
+        "alert_type": "SUSPICIOUS_PAYMENT",
+        "severity": "HIGH",
+        "alert_ts": "2018-08-07T11:08:50",
+        "rule_triggered": "SPLIT_PAYMENT_STRUCTURING",
+        "reason_detail": "Order split across 7 sequential payments totaling 223.54 BRL",
+        "metric_value": 7.0
+      },
+      {
+        "alert_id": 8,
+        "order_id": "911655697632aa4dc54e0cd37cc360a0",
+        "alert_type": "LATE_DELIVERY_RISK",
+        "severity": "HIGH",
+        "alert_ts": "2018-08-07T12:43:00",
+        "rule_triggered": "IMMINENT_SLA_BREACH",
+        "reason_detail": "Handed to carrier with only 0.47 days remaining before estimated delivery (2018-08-08)",
+        "metric_value": 0.4701
+      },
+      {
+        "alert_id": 9,
+        "order_id": "2464a4f54814d3de636541955feeb947",
+        "alert_type": "LATE_DELIVERY_RISK",
+        "severity": "HIGH",
+        "alert_ts": "2018-08-07T13:02:00",
+        "rule_triggered": "IMMINENT_SLA_BREACH",
+        "reason_detail": "Handed to carrier with only -0.54 days remaining before estimated delivery (2018-08-07)",
+        "metric_value": -0.5431
+      },
+      {
+        "alert_id": 10,
+        "order_id": "0a05e512c3e656802c930be4c1766c2a",
+        "alert_type": "LATE_DELIVERY_RISK",
+        "severity": "HIGH",
+        "alert_ts": "2018-08-07T15:23:00",
+        "rule_triggered": "IMMINENT_SLA_BREACH",
+        "reason_detail": "Handed to carrier with only -0.64 days remaining before estimated delivery (2018-08-07)",
+        "metric_value": -0.641
+      },
+      {
+        "alert_id": 11,
+        "order_id": "3fc0be2b864e9efc63373bcbafbb16ea",
+        "alert_type": "LATE_DELIVERY_RISK",
+        "severity": "HIGH",
+        "alert_ts": "2018-08-07T15:23:00",
+        "rule_triggered": "IMMINENT_SLA_BREACH",
+        "reason_detail": "Handed to carrier with only 0.36 days remaining before estimated delivery (2018-08-08)",
+        "metric_value": 0.359
+      },
+      {
+        "alert_id": 12,
+        "order_id": "49acb5fc9c65246c7611d008c2304353",
+        "alert_type": "LATE_DELIVERY_RISK",
+        "severity": "HIGH",
+        "alert_ts": "2018-08-07T15:39:00",
+        "rule_triggered": "IMMINENT_SLA_BREACH",
+        "reason_detail": "Handed to carrier with only 0.35 days remaining before estimated delivery (2018-08-08)",
+        "metric_value": 0.3479
+      },
+      {
+        "alert_id": 13,
+        "order_id": "03310aa823a66056268a3bab36e827fb",
+        "alert_type": "SUSPICIOUS_PAYMENT",
+        "severity": "HIGH",
+        "alert_ts": "2018-08-07T16:33:59",
+        "rule_triggered": "HIGH_VALUE_PAYMENT",
+        "reason_detail": "High-value payment of 3184.34 BRL (> 6.5x AOV target of 150 BRL)",
+        "metric_value": 3184.34
+      },
+      {
+        "alert_id": 14,
+        "order_id": "3e073b27114fe955e184db124d34a566",
+        "alert_type": "SUSPICIOUS_PAYMENT",
+        "severity": "MEDIUM",
+        "alert_ts": "2018-08-07T16:35:35",
+        "rule_triggered": "HIGH_VALUE_PAYMENT",
+        "reason_detail": "High-value payment of 1047.99 BRL (> 6.5x AOV target of 150 BRL)",
+        "metric_value": 1047.99
+      },
+      {
+        "alert_id": 15,
+        "order_id": "e2f55ffa361f22212fa093de97e60fec",
+        "alert_type": "LATE_DELIVERY_RISK",
+        "severity": "HIGH",
+        "alert_ts": "2018-08-07T16:54:00",
+        "rule_triggered": "IMMINENT_SLA_BREACH",
+        "reason_detail": "Handed to carrier with only 0.30 days remaining before estimated delivery (2018-08-08)",
+        "metric_value": 0.2958
+      },
+      {
+        "alert_id": 16,
+        "order_id": "40c3b608098b72f21af4a0a9006af9d2",
+        "alert_type": "SUSPICIOUS_PAYMENT",
+        "severity": "HIGH",
+        "alert_ts": "2018-08-07T17:35:53",
+        "rule_triggered": "PAYMENT_ORDER_MISMATCH",
+        "reason_detail": "Payment (63.10 BRL) differs from order total (58.33 BRL) by 4.77 BRL",
+        "metric_value": 4.77
+      },
+      {
+        "alert_id": 17,
+        "order_id": "772bb5d1c259f2731fb87d079c3808f0",
+        "alert_type": "LATE_DELIVERY_RISK",
+        "severity": "HIGH",
+        "alert_ts": "2018-08-07T18:13:00",
+        "rule_triggered": "IMMINENT_SLA_BREACH",
+        "reason_detail": "Handed to carrier with only 0.24 days remaining before estimated delivery (2018-08-08)",
+        "metric_value": 0.241
+      }
+    ]
+  }
+}
